@@ -1,0 +1,11 @@
+services:
+  web:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: python3 web_server.py
+    ports:
+      - "3000:3000"
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -105,12 +105,20 @@ body{
 }
 body.leaving{ animation: pageOut .3s ease forwards; }
 
-/* 3D perspective background */
-.bg-layer{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+/* full-page aviation photo background */
+.bg-photo{ position:fixed; inset:-4%; z-index:-3; background-size:cover; background-position:center;
+  background-image:url('https://images.unsplash.com/photo-1786738062824-03960df1d785?auto=format&fit=crop&w=1600&q=70');
+  transform-style:preserve-3d; transition:transform .5s ease; }
+.bg-photo::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(8,15,32,.86), rgba(6,12,26,.93)),
+             radial-gradient(1200px 700px at 80% -10%, rgba(91,157,255,.10), transparent 60%); }
+
+/* 3D perspective shapes (subtle, over the photo) */
+.bg-layer{ position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none;
   transform-style:preserve-3d; transition: transform .4s ease; }
-.shape{ position:absolute; border:1px solid rgba(125,211,252,.14);
-  background:rgba(125,211,252,.04); border-radius:20px; transform-style:preserve-3d;
-  box-shadow:0 30px 80px rgba(0,0,0,.35), inset 0 0 40px rgba(91,157,255,.05);
+.shape{ position:absolute; border:1px solid rgba(125,211,252,.10);
+  background:rgba(125,211,252,.03); border-radius:20px; transform-style:preserve-3d;
+  box-shadow:0 30px 80px rgba(0,0,0,.3), inset 0 0 40px rgba(91,157,255,.04);
   animation: floatY var(--dur,20s) ease-in-out infinite; }
 .shape.spin{ border-radius:30%; }
 .shape.ring{ background:transparent; border:2px solid rgba(125,211,252,.10); border-radius:50%; }
@@ -340,6 +348,7 @@ def render_page(form_values, results_html, section_title, error_msg, show_sample
 <style>{CSS}</style>
 </head>
 <body>
+  <div class="bg-photo" id="bgPhoto"></div>
   <div class="bg-layer">
     <div class="shape" style="width:180px;height:180px;top:8%;left:6%;--dur:22s;--tx:14px;--ty:-30px;--rz:8deg"></div>
     <div class="shape ring" style="width:240px;height:240px;top:55%;left:78%;--dur:26s;--tx:-18px;--ty:24px;--rz:-10deg"></div>
